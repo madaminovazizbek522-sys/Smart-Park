@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <title>SMART PARK — Avtoturargoh boshqaruvi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span class="brand-car">▰</span></div>
+        <div><strong>SMART<span>PARK</span></strong><small>Aqlli avtoturargoh boshqaruvi</small></div>
+      </div>
+      <div class="side-label">ASOSIY MENYU</div>
+      <nav class="nav-menu">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">▦</span> Boshqaruv paneli</button>
+        <button class="nav-link" data-page="parking"><span class="nav-icon">▤</span> Avtoturargoh joylari</button>
+        <button class="nav-link" data-page="vehicles"><span class="nav-icon">▣</span> Avtomobillar</button>
+        <button class="nav-link" data-page="booking"><span class="nav-icon">＋</span> Joy band qilish</button>
+      </nav>
+      <div class="side-label side-label-spaced">BOSHQARUV</div>
+      <nav class="nav-menu">
+        <button class="nav-link" data-page="payments"><span class="nav-icon">◈</span> To‘lovlar</button>
+        <button class="nav-link" data-page="reports"><span class="nav-icon">▥</span> Hisobotlar</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">?</div><strong>Yordam kerakmi?</strong><p>SMART PARK tizimidan foydalanish bo‘yicha qo‘llanma.</p><button id="helpBtn">Qo‘llanma <span>↗</span></button></div>
+        <div class="profile"><div class="avatar">AT</div><div><strong>Administrator</strong><small>Administrator</small></div><button class="dots" title="Profil">•••</button></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Menyuni ochish">☰</button>
+        <div class="breadcrumb"><span>SMART PARK</span><b>/</b><strong id="pageCrumb">Boshqaruv paneli</strong></div>
+        <div class="top-actions">
+          <div class="live-status"><i></i> Tizim faol</div>
+          <button class="icon-btn" id="notifyBtn" title="Bildirishnomalar">♧<em></em></button>
+          <div class="top-avatar">AT</div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="page-heading">
+          <div><p class="eyebrow" id="todayDate">BUGUNGI SANA</p><h1>Xush kelibsiz, Administrator <span>✦</span></h1><p class="subheading">Bugungi avtoturargoh faoliyati haqida umumiy ma’lumot.</p></div>
+          <button class="primary-btn" data-go="booking"><span>＋</span> Joy band qilish</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Jami parking joylari</span><span class="stat-icon blue">▤</span></div><div class="stat-value" id="totalSpaces">48</div><div class="stat-foot"><span class="muted">Umumiy sig‘im</span><span class="trend">● 100%</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Band joylar</span><span class="stat-icon purple">▣</span></div><div class="stat-value" id="occupiedSpaces">0</div><div class="stat-foot"><span class="muted">Hozir foydalanilmoqda</span><span class="trend" id="occupiedPercent">0%</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Bo‘sh joylar</span><span class="stat-icon green">✓</span></div><div class="stat-value" id="freeSpaces">48</div><div class="stat-foot"><span class="muted">Band qilish mumkin</span><span class="positive">● Mavjud</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Bugungi tushum</span><span class="stat-icon orange">＄</span></div><div class="stat-value money" id="todayRevenue">0 <small>so‘m</small></div><div class="stat-foot"><span class="muted">Yakunlangan to‘lovlar</span><span class="muted">Bugun</span></div></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel parking-panel">
+            <div class="panel-heading"><div><h2>Avtoturargoh holati</h2><p>Joylarning real vaqtga yaqin holati</p></div><button class="text-btn" data-go="parking">Barchasini ko‘rish <span>→</span></button></div>
+            <div class="legend"><span><i class="legend-dot free"></i> Bo‘sh</span><span><i class="legend-dot occupied"></i> Band</span><span><i class="legend-dot reserved"></i> Bron qilingan</span></div>
+            <div class="parking-map" id="dashboardMap"></div>
+            <div class="map-footer"><span><b id="mapFree">48</b> ta bo‘sh joy</span><span class="map-note">Joy ustiga bosib band qilish mumkin</span></div>
+          </section>
+          <section class="panel activity-panel">
+            <div class="panel-heading"><div><h2>So‘nggi faoliyat</h2><p>Oxirgi qayd etilgan harakatlar</p></div><span class="activity-live"><i></i> JONLI</span></div>
+            <div class="activity-list" id="activityList"><div class="empty-state">Hozircha faoliyat mavjud emas.</div></div>
+          </section>
+        </div>
+        <section class="panel table-panel">
+          <div class="panel-heading"><div><h2>Avtoturargohdagi avtomobillar</h2><p>Hozirgi vaqtda tizimda qayd etilgan avtomobillar</p></div><button class="text-btn" data-go="vehicles">Barchasi <span>→</span></button></div>
+          <div class="table-wrap"><table><thead><tr><th>AVTOMOBIL</th><th>DAVLAT RAQAMI</th><th>JOY</th><th>KIRGAN VAQTI</th><th>HOLATI</th></tr></thead><tbody id="recentVehicles"><tr><td colspan="5" class="empty-cell">Hozircha avtomobil mavjud emas. Joy band qilib ko‘ring.</td></tr></tbody></table></div>
+        </section>
+      </section>
+
+      <section class="page" id="page-parking">
+        <div class="page-heading"><div><p class="eyebrow">JOYLARNI BOSHQARISH</p><h1>Avtoturargoh joylari</h1><p class="subheading">Joy holatini kuzating va kerakli joyni tanlang.</p></div><button class="primary-btn" data-go="booking">＋ Joy band qilish</button></div>
+        <div class="parking-summary" id="parkingSummary"></div>
+        <section class="panel full-panel"><div class="panel-heading"><div><h2>Avtoturargoh xaritasi</h2><p>Joyni tanlang — band qilish yoki bo‘shatish mumkin.</p></div><div class="filter-pills" id="parkingFilters"><button class="selected" data-filter="all">Barchasi</button><button data-filter="free">Bo‘sh</button><button data-filter="occupied">Band</button><button data-filter="reserved">Bron</button></div></div><div class="legend"><span><i class="legend-dot free"></i> Bo‘sh</span><span><i class="legend-dot occupied"></i> Band</span><span><i class="legend-dot reserved"></i> Bron qilingan</span></div><div class="parking-map large-map" id="fullParkingMap"></div></section>
+      </section>
+
+      <section class="page" id="page-vehicles">
+        <div class="page-heading"><div><p class="eyebrow">TRANSPORT VOSITALARI</p><h1>Avtomobillar</h1><p class="subheading">Avtoturargohga kirgan avtomobillar ro‘yxati.</p></div><button class="primary-btn" data-go="booking">＋ Avtomobil qo‘shish</button></div>
+        <section class="panel full-panel"><div class="panel-heading"><div><h2>Avtomobillar ro‘yxati</h2><p id="vehicleCount">0 ta avtomobil</p></div><input class="search-input" id="vehicleSearch" placeholder="Raqam yoki model bo‘yicha qidirish..."></div><div class="table-wrap"><table><thead><tr><th>AVTOMOBIL</th><th>DAVLAT RAQAMI</th><th>JOY</th><th>KIRGAN VAQTI</th><th>TO‘LOV</th><th>AMAL</th></tr></thead><tbody id="vehiclesTable"></tbody></table></div></section>
+      </section>
+
+      <section class="page" id="page-booking">
+        <div class="page-heading"><div><p class="eyebrow">YANGI BUYURTMA</p><h1>Joy band qilish</h1><p class="subheading">Avtomobil ma’lumotlarini kiriting va bo‘sh joyni tanlang.</p></div></div>
+        <div class="booking-layout">
+          <section class="panel booking-form-panel"><div class="panel-heading"><div><h2>Avtomobil ma’lumotlari</h2><p>Barcha maydonlarni to‘ldiring.</p></div><span class="step-number">01</span></div>
+            <form id="bookingForm">
+              <label>Avtomobil modeli <span>*</span><input id="carModel" required placeholder="Masalan: Chevrolet Cobalt"></label>
+              <label>Davlat raqami <span>*</span><input id="carPlate" required placeholder="01 A 123 BC" maxlength="12" style="text-transform:uppercase"></label>
+              <div class="form-row"><label>Avtomobil turi<select id="carType"><option>Yengil avtomobil</option><option>Elektromobil</option><option>Mototsikl</option><option>Yuk avtomobili</option></select></label><label>To‘xtash muddati<select id="duration"><option value="1">1 soat</option><option value="2">2 soat</option><option value="3">3 soat</option><option value="5">5 soat</option><option value="12">12 soat</option><option value="24">24 soat</option></select></label></div>
+              <div class="price-preview"><div><span>Soatlik tarif</span><strong>5 000 so‘m</strong></div><div><span>Jami to‘lov</span><strong class="price-total" id="priceTotal">5 000 so‘m</strong></div></div>
+              <button class="primary-btn submit-btn" type="submit">Joyni band qilish <span>→</span></button>
+              <p class="form-note">Demo versiya: to‘lov haqiqiy pul yechmaydi.</p>
+            </form>
+          </section>
+          <section class="panel choose-space-panel"><div class="panel-heading"><div><h2>Parking joyini tanlang</h2><p>Yashil rang bilan belgilangan joylar bo‘sh.</p></div><span class="step-number">02</span></div><div class="legend"><span><i class="legend-dot free"></i> Bo‘sh</span><span><i class="legend-dot occupied"></i> Band</span></div><div id="bookingMap" class="parking-map booking-map"></div><div class="selected-space" id="selectedSpace"><span>Tanlangan joy</span><strong>Joy tanlanmagan</strong></div></section>
+        </div>
+      </section>
+
+      <section class="page" id="page-payments">
+        <div class="page-heading"><div><p class="eyebrow">MOLIYAVIY NAZORAT</p><h1>To‘lovlar</h1><p class="subheading">Avtoturargoh xizmatlari bo‘yicha hisob-kitoblar.</p></div></div>
+        <div class="stats-grid two-stats"><article class="stat-card"><div class="stat-top"><span>Jami tushum</span><span class="stat-icon green">◈</span></div><div class="stat-value money" id="allRevenue">0 <small>so‘m</small></div><div class="stat-foot"><span class="muted">Yakunlangan to‘lovlar</span></div></article><article class="stat-card"><div class="stat-top"><span>Faol avtomobillar qiymati</span><span class="stat-icon blue">◷</span></div><div class="stat-value money" id="activeValue">0 <small>so‘m</small></div><div class="stat-foot"><span class="muted">Taxminiy hisob</span></div></article></div>
+        <section class="panel full-panel"><div class="panel-heading"><div><h2>To‘lovlar tarixi</h2><p>Avtomobil chiqishida hisoblangan to‘lovlar.</p></div></div><div class="table-wrap"><table><thead><tr><th>DAVLAT RAQAMI</th><th>AVTOMOBIL</th><th>JOY</th><th>MUDDAT</th><th>SUMMA</th><th>HOLAT</th></tr></thead><tbody id="paymentsTable"></tbody></table></div></section>
+      </section>
+
+      <section class="page" id="page-reports">
+        <div class="page-heading"><div><p class="eyebrow">TAHLIL VA NATIJALAR</p><h1>Hisobotlar</h1><p class="subheading">Avtoturargoh samaradorligi bo‘yicha qisqacha statistika.</p></div><button class="outline-btn" id="exportBtn">↓ Hisobotni yuklab olish (CSV)</button></div>
+        <div class="stats-grid"><article class="stat-card"><div class="stat-top"><span>Jami joylar</span><span class="stat-icon blue">▤</span></div><div class="stat-value" id="reportTotal">48</div><div class="stat-foot"><span class="muted">Avtoturargoh sig‘imi</span></div></article><article class="stat-card"><div class="stat-top"><span>Bandlik darajasi</span><span class="stat-icon purple">◔</span></div><div class="stat-value" id="reportOccupancy">0%</div><div class="stat-foot"><span class="muted">Hozirgi holat</span></div></article><article class="stat-card"><div class="stat-top"><span>Jami tashriflar</span><span class="stat-icon orange">↗</span></div><div class="stat-value" id="reportVisits">0</div><div class="stat-foot"><span class="muted">Yaratilgan bronlar</span></div></article><article class="stat-card"><div class="stat-top"><span>Jami tushum</span><span class="stat-icon green">＄</span></div><div class="stat-value money" id="reportRevenue">0 <small>so‘m</small></div><div class="stat-foot"><span class="muted">Yakunlangan to‘lovlar</span></div></article></div>
+        <section class="panel report-panel"><div class="panel-heading"><div><h2>Joylar bandligi</h2><p>Hozirgi parking holatining taqsimoti</p></div></div><div class="occupancy-chart"><div class="donut" id="donutChart"><div><strong id="donutPercent">0%</strong><small>Bandlik</small></div></div><div class="chart-legend"><div><i class="legend-dot occupied"></i><span>Band joylar</span><strong id="chartOccupied">0</strong></div><div><i class="legend-dot free"></i><span>Bo‘sh joylar</span><strong id="chartFree">48</strong></div><div><i class="legend-dot reserved"></i><span>Bron qilingan</span><strong id="chartReserved">0</strong></div></div></div></section>
+      </section>
+
+      <footer class="footer"><span>© 2026 SMART PARK. Barcha huquqlar himoyalangan.</span><span>Smart parking management <b>●</b></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal"><button class="modal-close" id="modalClose">×</button><div class="modal-icon" id="modalIcon">✓</div><h2 id="modalTitle">Amal bajarildi</h2><p id="modalText">Ma’lumot saqlandi.</p><button class="primary-btn" id="modalOk">Tushunarli</button></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
